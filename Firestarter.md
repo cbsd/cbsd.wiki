@@ -31,4 +31,4 @@ Initial 'firestarter' images available in CBSD 13.1.16+:
 
 `pkg install -y FreeBSD-telnet`
 
-Full FreeBSD-base-in packages list:
+Full FreeBSD-base-in packages list: https://github.com/cbsd/cbsd/wiki/Firestarter-FreeBSD
