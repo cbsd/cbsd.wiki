@@ -6,9 +6,10 @@ This is a logical continuation of https://github.com/cbsd/microbhyve R&D.
 
 Timing of the accessibility of the entrance to the terminal from the moment the hypervisor starts:
 
-| FreeBSD | Linux |
-|---------|-------|
-| 1.18s   | 1.40s |
+|OS/distro  | time to ssh/login |Profile/exec cmd                                               |
+|-----------|-------------------|---------------------------------------------------------------|
+|FreeBSD    | 1.18s             | vm_os_type=freebsd vm_os_profile=cloud-firestarter-ufs-x64-14 |
+|Linux      | 1.40s             | vm_os_type=freebsd vm_os_profile=cloud-firestarter-debian-11  |
 
 We believe that we will improve (reduce) these by about 5-10+ times!
 
