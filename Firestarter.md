@@ -7,6 +7,7 @@ This is a logical continuation of https://github.com/cbsd/microbhyve R&D.
 Timing of the accessibility of the entrance to the terminal from the moment the hypervisor starts:
 
 | FreeBSD | Linux |
+|---------|-------|
 | 1.18s   | 1.40s |
 
 We believe that we will improve (reduce) these by about 5-10+ times!
