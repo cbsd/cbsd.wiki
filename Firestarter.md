@@ -40,6 +40,7 @@ Full FreeBSD-base-in packages list: https://github.com/cbsd/cbsd/wiki/Firestarte
 
 Ref:
 
+* https://dl.acm.org/doi/pdf/10.1145/3132747.3132763
 * https://aws.amazon.com/blogs/aws/firecracker-lightweight-virtualization-for-serverless-computing/
 * https://firecracker-microvm.github.io/
 * https://fly.io/blog/docker-without-docker/
