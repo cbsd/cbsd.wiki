@@ -32,3 +32,14 @@ Initial 'firestarter' images available in CBSD 13.1.16+:
 `pkg install -y FreeBSD-telnet`
 
 Full FreeBSD-base-in packages list: https://github.com/cbsd/cbsd/wiki/Firestarter-FreeBSD
+
+---
+
+Ref:
+https://aws.amazon.com/blogs/aws/firecracker-lightweight-virtualization-for-serverless-computing/
+https://firecracker-microvm.github.io/
+https://fly.io/blog/docker-without-docker/
+https://kubevirt.io/
+https://williamdurand.fr/2022/07/11/containers-and-micro-virtual-machines/
+https://z49x2vmq.github.io/2020/12/24/linux-tiny-qemu/
+
