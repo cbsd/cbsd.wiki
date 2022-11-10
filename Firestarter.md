@@ -33,6 +33,8 @@ Initial 'firestarter' images available in CBSD 13.1.16+:
 
 Full FreeBSD-base-in packages list: https://github.com/cbsd/cbsd/wiki/Firestarter-FreeBSD
 
+[![asciicast](https://asciinema.org/a/536637.svg)](https://asciinema.org/a/536637)
+
 ---
 
 Ref:
