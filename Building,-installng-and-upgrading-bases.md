@@ -29,7 +29,7 @@ If you created a container and the base files are missing, when you start CBSD a
 
 *   Compile the database yourself, running the command sequence: `cbsd srcup` and `cbsd world`. This is a very long process.
 *   Get the base by unpacking the .txz archive. In this case, you specify the path where the archive is located.
-*   Download the base archive over the network in PKG tarball (base-in-packages or [https://https://wiki.freebsd.org/PkgBase](PkgBase) ).
+*   Download the base archive over the network in PKG tarball (base-in-packages or [https://wiki.freebsd.org/PkgBase](PkgBase) ).
 *   If you create a container of the same architecture and version as your hoster system, CBSD can get base without downloading on the network and without compilation, by constructing a copy of the base from your files
 *   Download the base archive over the network. Depending on the fbsdrepo=0,1 setting in initenv-tui, ONLY official FreeBSD repo will be used, or first the CBSD project repository will be used and if there is no archive on it - the official FreeBSD repository after.
 
@@ -72,7 +72,7 @@ Sources and configuration of receiving base: pkg
 
 The previous method (repo) receives a monolithic archive (full/complete) of the base system. It takes up approximately ~700 megabytes unpacked. 
 Also, there is an experimental method of delivering FreeBSD base (and kernel) in the form of several packages, which allows you to divide the system into components (flavors).
-For more details, check out [https://https://wiki.freebsd.org/PkgBase](PkgBase). 
+For more details, check out [https://wiki.freebsd.org/PkgBase](PkgBase). 
 You can use this method for the main (hoster system) as well, and it's handy if you're building a FreeBSD-based embedded firmware. 
 However, due to its experimental status, this method may not be stable for the host and may be an additional risk factor. 
 But if we are talking about the base for the container, we can not be afraid of potential problems when updating, 
