@@ -1,44 +1,15 @@
- CBSD — FreeBSD Jail and Bhyve Management Tools        SyntaxHighlighter.all(); html{background-color:#4e4e4e;} [](https://github.com/cbsd/cbsd).github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}
-
-FreeBSD virtual environment management and repository
-
-[](/en/about.html)
-
-*   [About](/en/about.html)
-*   [News](/en/news.html)
-*   [Screenshots](/en/screenshots.html)
-*   [Tutorial](/en/tutorial.html)
-*   [Documentation »](/en/docs.html)
-    *   [Articles by author's](/en/articles.html)
-    *   [Articles and press](/en/press.html)
-*   [Marketplace(Templates)](https://marketplace.bsdstore.ru)
-*   [Support the project](/en/donate.html)
-*   [bhyve.cloud](/en/bhyve-cloud.html)
-*   [Lang »](#)
-    *   [Русский](/ru/base_cbsd.html)
-    *   [English](/en/base_cbsd.html)
-    *   [Deutsch](/de/base_cbsd.html)
-
-2023-02 upd: important announcement. Due to the loss of the main server (non-technical problems related to paying for hosting), the CBSD-related images (ISO, cloud images, jail images ...) will be unavailable indefinitely.
-
-2020-10 upd: we reached the first fundraising goal and rented a server in Hetzner for development! Thank you for [donating](https://www.patreon.com/clonos) !
-
-Attention! Current pages describe **CBSD** version **13.0.x**. If you are using an older version, please update first.
-
-Attention! I apologize for the automatic translation of this text. You can improve it by sending me a more correct version of the text or fix html pages via [GITHUB repository](https://github.com/cbsd/cbsd-wwwdoc).
-
 Building and upgrading bases
 ============================
 
 Commands:
 
-			% cbsd srcup
-			% cbsd buildworld
-			% cbsd installworld
-			% cbsd world
-			% cbsd bases
-			% cbsd removebase
-		
+	% cbsd srcup
+	% cbsd buildworld
+	% cbsd installworld
+	% cbsd world
+	% cbsd bases
+	% cbsd removebase
+	% cbsd install-pkg-world	
 
 General information
 -------------------
@@ -49,7 +20,7 @@ The directory for the base directory is located in the ~cbsd/basejail/ directory
 
 You can view the bases registered in CBSD and their versions via command:
 
-		% cbsd bases
+	% cbsd bases
 		
 
 For the creation of new jails (or starting jails which require a RO mounted base), a copy of base is necessary.
