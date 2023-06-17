@@ -16,7 +16,7 @@ General information
 
 _remark_: "base" refers to a directories containing a full copy/hierarchy of FreeBSD OS files.
 
-The directory for the base directory is located in the ~cbsd/basejail/ directory and has the form base\_'arch '\_' target\_arch '\_' ver ', for example: _/usr/jails/basejail/base\_amd64\_amd64\_14.1_
+The directory for the base directory is located in the ~cbsd/basejail/ directory and has the form base_'arch '_' target_arch '_' ver', for example: _/usr/jails/basejail/base_amd64_amd64_14.1_
 
 You can view the bases registered in CBSD and their versions via command:
 
@@ -51,8 +51,8 @@ To make changes, copy this file to the directory _~cbsd/etc/_
 
 The configuration file supports $var and $arch variables; thus, you can more flexibly customize sources, for example:
 
-auto\_baseupdate=0
-default\_obtain\_base\_method="extract repo"
+auto_baseupdate=0
+default_obtain_base_method="extract repo"
 default\_obtain\_base\_extract\_source="/nfs/bases/${platform}/base-${arch}-${ver}.txz"
 default\_obtain\_base\_repo\_sources="https://my.repo.local/bases/${platform}/${ver}/base-${arch}.txz https://mirror-service.local/base-${platform}-${ver}-${arch}.txz"
 	
