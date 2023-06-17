@@ -104,7 +104,7 @@ When you use `base-on-pkg` basejail, CBSD installs a little helper in the form o
 
 If you set an `DISTRUBUTION_LOG_NOTFOUND=1` environment variable, commands that are not found will be logged in `/tmp/not_found.txt`, which makes it easier to debug if some service does not find the right command.
 
-You can use this script outside the container (or use baserw=1 jail):
+You can use this script outside the container (or in jails with baserw=1):
 
 [[/images/bases3.png|ALT TEXT]]
 
