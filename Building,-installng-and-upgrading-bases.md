@@ -53,8 +53,8 @@ The configuration file supports $var and $arch variables; thus, you can more fle
 
 auto_baseupdate=0
 default_obtain_base_method="extract repo"
-default\_obtain\_base\_extract\_source="/nfs/bases/${platform}/base-${arch}-${ver}.txz"
-default\_obtain\_base\_repo\_sources="https://my.repo.local/bases/${platform}/${ver}/base-${arch}.txz https://mirror-service.local/base-${platform}-${ver}-${arch}.txz"
+default_obtain_base_extract_source="/nfs/bases/${platform}/base-${arch}-${ver}.txz"
+default_obtain_base_repo_sources="https://my.repo.local/bases/${platform}/${ver}/base-${arch}.txz https://mirror-service.local/base-${platform}-${ver}-${arch}.txz"
 	
 
 Set CBSD to choose the default method for retrieving the database from the local file system (extract). At the same time, the way in which it will perform the search and provided that CBSD is running on the FreeBSD platform and you are creating a container with the version of the base 12.1 and the architecture amd64, should look like this: **/nfs/bases/FreeBSD/base-amd64-12.1.txz**
@@ -63,9 +63,9 @@ In the absence of this file, **CBSD** will attempt to get the archive from: http
 
 This feature, together with the **inter=0** key (non-interactive execution of CBSD commands) allows you to automate the process of deploy of containers using its own infrastructure
 
-The auto\_baseupdate params adjusts the automatic update of the received base to the latest patch level ( FreeBSD 12.0-p1, FreeBSD 12.0-p2 ..) via freebsd-update (or hbsd-update for HardenedBSD platform) tools.
+The auto_baseupdate params adjusts the automatic update of the received base to the latest patch level ( FreeBSD 12.0-p1, FreeBSD 12.0-p2 ..) via freebsd-update (or hbsd-update for HardenedBSD platform) tools.
 
-Please use auto\_baseupdate=1, if you want to automatically accept patches when getting a base
+Please use auto_baseupdate=1, if you want to automatically accept patches when getting a base
 
 As an example of use case, you can look at the integration of **CBSD** with the [Cirrus CI](https://cirrus-ci.org/) service in [Issue #367](https://github.com/cbsd/cbsd/issues/367)
 
@@ -84,13 +84,13 @@ building or updating consists of the following three steps:
     	% cbsd srcup ver=13.2
     				
     
-    Receiving or updating of source code for STABLE (for example, for RELENG\_13):
+    Receiving or updating of source code for STABLE (for example, for RELENG_13):
     
     	% cbsd srcup ver=13
     				
     
-    These commands, at existence of source code in SVN, will fill catalogs _$workdir/src/src\_$ver_
-*   Compilation of source code via **cbsd buildworld**: The result received from a step 1, can be used for base compilation. World compilation, at existence _$workdir/src/src\_$ver_ dir for current node version:
+    These commands, at existence of source code in SVN, will fill catalogs _$workdir/src/src_$ver_
+*   Compilation of source code via **cbsd buildworld**: The result received from a step 1, can be used for base compilation. World compilation, at existence _$workdir/src/src_$ver_ dir for current node version:
     
     	% cbsd buildworld
     				
@@ -110,11 +110,11 @@ building or updating consists of the following three steps:
     	% cbsd buildworld basename=lite
     				
     
-    The next operation over building result (installworld), also should contain _basename=_ parameter, as the result of building will be placed in _$workdir/basejail/base\_$basename\_$arch\_$ver_ directory, where $basename — is name of configuartion. Other params of buildworld:
+    The next operation over building result (installworld), also should contain _basename=_ parameter, as the result of building will be placed in _$workdir/basejail/base_$basename_$arch_$ver_ directory, where $basename — is name of configuartion. Other params of buildworld:
     *   _ver_ — to specify the concrete version of source code
     *   _arch_ — build for concrete architecture
-    *   _stable_ — build for RELENG\_X branch
-*   Base installation via **cbsd installworld**: The result received from a step 2, it is possible to use for installation of the new base in _${workdir}/basejail/base\_\*_ directory, from where it will be already mounted in the RO mode, or to be formed a new jails. For install of files for the current version of system:
+    *   _stable_ — build for RELENG_X branch
+*   Base installation via **cbsd installworld**: The result received from a step 2, it is possible to use for installation of the new base in _${workdir}/basejail/base_\*_ directory, from where it will be already mounted in the RO mode, or to be formed a new jails. For install of files for the current version of system:
     
     	% cbsd installworld
     				
@@ -126,7 +126,7 @@ building or updating consists of the following three steps:
     
     other params for installworld:
     *   _arch_ — install for concrete architecture
-    *   _stable_ — install for RELENG\_X branch
+    *   _stable_ — install for RELENG_X branch
 
 **cbsd world** command is sequence for **cbsd buildworld && cbsd installworld**
 
@@ -135,9 +135,10 @@ When you have the base in _${workdir}/basejail_,you can go to the [jail creation
 Deleting the base
 -----------------
 
-The base can be removed via cbsd removebase command. By default, the version and architecture of your hoster is inherited. If the versions and/or architecture do not match, use the previously described arguments ver, arch, target\_arch and stable. For example:
+The base can be removed via cbsd removebase command. By default, the version and architecture of your hoster is inherited. If the versions and/or architecture do not match, use the previously described arguments ver, arch, target_arch and stable. For example:
 
 	% cbsd removebase
 	% cbsd removebase ver=13
-	% cbsd removebase ver=13.2 arch=i386 target\_arch=i386
-	
+	% cbsd removebase ver=13.2 arch=i386 target_arch=i386
+
+
