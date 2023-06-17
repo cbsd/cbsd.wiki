@@ -16,7 +16,7 @@ General information
 
 _remark_: "base" refers to a directories containing a full copy/hierarchy of FreeBSD OS files.
 
-The directory for the base directory is located in the ~cbsd/basejail/ directory and has the form base\_'arch '\_' target\_arch '\_' ver ', for example: _/usr/jails/basejail/base\_amd64\_amd64\_11.1_
+The directory for the base directory is located in the ~cbsd/basejail/ directory and has the form base\_'arch '\_' target\_arch '\_' ver ', for example: _/usr/jails/basejail/base\_amd64\_amd64\_14.1_
 
 You can view the bases registered in CBSD and their versions via command:
 
@@ -27,19 +27,18 @@ For the creation of new jails (or starting jails which require a RO mounted base
 
 If you created a container and the base files are missing, when you start CBSD automatically offers several options for obtaining the base of your choice, this is:
 
-*   Download the base archive over the network. Depending on the fbsdrepo=0,1 setting in initenv-tui, ONLY official FreeBSD repo will be used, or first the CBSD project repository will be used and if there is no archive on it - the official FreeBSD repository after.
-    
+*   Compile the database yourself, running the command sequence: `cbsd srcup` and `cbsd world`. This is a very long process.
+*   Get the base by unpacking the .txz archive. In this case, you specify the path where the archive is located.
+*   Download the base archive over the network in PKG tarball (base-in-packages).
 *   If you create a container of the same architecture and version as your hoster system, CBSD can get base without downloading on the network and without compilation, by constructing a copy of the base from your files
-*   Get the base by unpacking the .txz archive. In this case, you specify the path where the archive is located
-*   Compile the database yourself, running the command sequence: cbsd srcup and cbsd world. This is a very long process.
+*   Download the base archive over the network. Depending on the fbsdrepo=0,1 setting in initenv-tui, ONLY official FreeBSD repo will be used, or first the CBSD project repository will be used and if there is no archive on it - the official FreeBSD repository after.
+
 
 Thus, you control where and how files will be received, depending on your level of trust and security requirements
 
-  
 
 ![](/img/bases1.png)
-
-  
+ 
 
 Described below are the steps needed to get the initial FreeBSD sources from the project's SVN repository ([http://svn.freebsd.org](http://svn.freebsd.org/)), its compilation and installation in a separate directory which will act as base. These actions are necessary, if you don't want to use pre compiled versions available on [ftp://ftp.freebsd.org](ftp://ftp.freebsd.org) or [http://bsdstore.ru](http://www.bsdstore.ru), which can be retrieved with the **cbsd repo** command. Also, by manually building becomes possible to not only get releases, but also individual branches.
 
@@ -77,38 +76,38 @@ building or updating consists of the following three steps:
 
 *   Receiving or updating of the initial FreeBSD source code through **cbsd srcup**: Receiving or updating of an source code for that FreeBSD version at which in the moment works the current node:
     
-    					% cbsd srcup
+    	% cbsd srcup
     				
     
-    Receiving or updating of an source code for the concrete FreeBSD version, for example, for 11.1:
+    Receiving or updating of an source code for the concrete FreeBSD version, for example, for 13.2:
     
-    					% cbsd srcup ver=11.1
+    	% cbsd srcup ver=13.2
     				
     
-    Receiving or updating of source code for STABLE (for example, for RELENG\_11):
+    Receiving or updating of source code for STABLE (for example, for RELENG\_13):
     
-    					% cbsd srcup ver=11 stable=1
+    	% cbsd srcup ver=13
     				
     
     These commands, at existence of source code in SVN, will fill catalogs _$workdir/src/src\_$ver_
 *   Compilation of source code via **cbsd buildworld**: The result received from a step 1, can be used for base compilation. World compilation, at existence _$workdir/src/src\_$ver_ dir for current node version:
     
-    					% cbsd buildworld
+    	% cbsd buildworld
     				
     
     Thus, objective files, at existence from the last build, won't be cleaned (make clean). If in the repeated builds there was a unsuccess, it is meaningful to force to clean old system **.o**\-files with clean params:
     
-    					% cbsd buildworld clean=1
+    	% cbsd buildworld clean=1
     				
     
     By default, multiline assembly, where number of **job**s equally to number of cores (sysctl -n hw.ncpu). The num ofr parallel jobs is regulated through the **maxjobs** parameter, for example, for build in one job:
     
-    					% cbsd buildworld maxjobs=1
+    	% cbsd buildworld maxjobs=1
     				
     
     At compilation, the personal [src.conf(5)](http://www.freebsd.org/cgi/man.cgi?query=src.conf&sektion=5) can be used , in which it is possible to specify standard KNOBS-y. The src.conf file should placed in the catalog $workdir/etc/ and have name **src-**_basename_**.conf**, where basename — any name of configuration. For example, in default **CBSD** installation there are file **/usr/jails/etc/src-lite.conf**. For base build with certain src.conf, it is necessary to specify _basename_ parameter:
     
-    					% cbsd buildworld basename=lite
+    	% cbsd buildworld basename=lite
     				
     
     The next operation over building result (installworld), also should contain _basename=_ parameter, as the result of building will be placed in _$workdir/basejail/base\_$basename\_$arch\_$ver_ directory, where $basename — is name of configuartion. Other params of buildworld:
@@ -117,12 +116,12 @@ building or updating consists of the following three steps:
     *   _stable_ — build for RELENG\_X branch
 *   Base installation via **cbsd installworld**: The result received from a step 2, it is possible to use for installation of the new base in _${workdir}/basejail/base\_\*_ directory, from where it will be already mounted in the RO mode, or to be formed a new jails. For install of files for the current version of system:
     
-    					% cbsd installworld
+    	% cbsd installworld
     				
     
     Installation of files for version 11.1 builded with src.conf named as _lite_:
     
-    					% cbsd installworld basename=lite ver=11.1
+    	% cbsd installworld basename=lite ver=13.3
     				
     
     other params for installworld:
@@ -139,10 +138,6 @@ Deleting the base
 The base can be removed via cbsd removebase command. By default, the version and architecture of your hoster is inherited. If the versions and/or architecture do not match, use the previously described arguments ver, arch, target\_arch and stable. For example:
 
 	% cbsd removebase
-	% cbsd removebase ver=11 stable=1
-	% cbsd removebase ver=11.1 stable=0 arch=i386 target\_arch=i386
+	% cbsd removebase ver=13
+	% cbsd removebase ver=13.2 arch=i386 target\_arch=i386
 	
-
-Copyright © 2013—2023 CBSD Team.
-
-if(typeof main=='object') main.start();
