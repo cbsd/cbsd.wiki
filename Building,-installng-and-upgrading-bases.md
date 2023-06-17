@@ -90,7 +90,7 @@ Through the files `~cbsd/etc/FreeBSD-base_in_pkg*.conf` config files you can reg
 
 By default, CBSD uses a very limited sets of packages for basejail, but you can always customize it through the config file or install it via `pkg`. For example, if you need a compiler, just install it:
 ```
-`cbsd install-pkg-world packages="FreeBSD-clang"
+cbsd install-pkg-world packages="FreeBSD-clang"
 ```
 or
 
