@@ -88,7 +88,7 @@ and it will take no more than 100 megabytes. Not bad, right? Your upgrade phase 
 Through the files `~cbsd/etc/FreeBSD-base_in_pkg*.conf` config files you can regulate the package you need. Check out defaults in [~cbsd/etc/defaults/FreeBSD-base_in_pkg.conf](https://github.com/cbsd/cbsd/blob/develop/etc/defaults/FreeBSD-base_in_pkg.conf) (global/defaults) and/or
 [~cbsd/etc/defaults/FreeBSD-base_in_pkg-XX.Y.conf](https://github.com/cbsd/cbsd/blob/develop/etc/defaults/FreeBSD-base_in_pkg-13.2.conf) for config per XX.Y version.
 
-By default, CBSD uses a very limited presed of packages for basejail, but you can always customize it through the config file or install it via `pkg`. For example, if you need a compiler, just install it:
+By default, CBSD uses a very limited sets of packages for basejail, but you can always customize it through the config file or install it via `pkg`. For example, if you need a compiler, just install it:
 ```
 `cbsd install-pkg-world packages="FreeBSD-clang"
 ```
