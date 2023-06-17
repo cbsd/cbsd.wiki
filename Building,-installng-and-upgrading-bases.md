@@ -163,7 +163,7 @@ building or updating consists of the following three steps:
     	% cbsd installworld
     				
     
-    Installation of files for version 11.1 builded with src.conf named as _lite_:
+    Installation of files for version 13.3 builded with src.conf named as _lite_:
     
     	% cbsd installworld basename=lite ver=13.3
     				
