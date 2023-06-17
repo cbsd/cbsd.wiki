@@ -37,7 +37,7 @@ If you created a container and the base files are missing, when you start CBSD a
 Thus, you control where and how files will be received, depending on your level of trust and security requirements
 
 
-![](/img/bases1.png)
+![bases1](/img/bases1.png)
  
 
 Described below are the steps needed to get the initial FreeBSD sources from the project's SVN repository ([http://svn.freebsd.org](http://svn.freebsd.org/)), its compilation and installation in a separate directory which will act as base. These actions are necessary, if you don't want to use pre compiled versions available on [ftp://ftp.freebsd.org](ftp://ftp.freebsd.org) or [http://bsdstore.ru](http://www.bsdstore.ru), which can be retrieved with the **cbsd repo** command. Also, by manually building becomes possible to not only get releases, but also individual branches.
@@ -45,7 +45,7 @@ Described below are the steps needed to get the initial FreeBSD sources from the
 Sources and configuration of receiving base
 -------------------------------------------
 
-Starting with the **CBSD** 12.0.4, You can adjust the default base acquisition method and customize sources. The configuration file is responsible for this behavior: _~cbsd/etc/defaults/FreeBSD-bases.conf_ (or ~cbsd/etc/default/HardenedBSD-bases.conf)
+You can adjust the default base acquisition method and customize sources. The configuration file is responsible for this behavior: _~cbsd/etc/defaults/FreeBSD-bases.conf_ (or ~cbsd/etc/default/HardenedBSD-bases.conf)
 
 To make changes, copy this file to the directory _~cbsd/etc/_
 
