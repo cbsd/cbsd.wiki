@@ -83,7 +83,7 @@ pkg -r ~cbsd/jails/basejail/base_amd64_amd64_13.2 install -y FreeBSD-runtime
 
 Additional benefits for the jail is that you generally don't need various services and components in a container, such as FreeBSD-hastd, FreeBSD-ftpd, FreeBSD-geom, FreeBSD-iscsi and so on. 
 So, if we take some conditional average container that should run some kind of service (say, 'memcached', 'redis' and 'nginx'), we will only need 'FreeBSD-runtime', 'FreeBSD-zoneinfo' and maybe 'FreeBSD-utilities' packages 
-and it will take no more than 100 megabytes. Not bad, right? Your update will be 8 times smaller.
+and it will take no more than 100 megabytes. Not bad, right? Your upgrade phase will be 8 times smaller.
 
 Through the files `~cbsd/etc/FreeBSD-base_in_pkg*.conf` config files you can regulate the package you need. Check out defaults in [~cbsd/etc/defaults/FreeBSD-base_in_pkg.conf](https://github.com/cbsd/cbsd/blob/develop/etc/defaults/FreeBSD-base_in_pkg.conf) (global/defaults) and/or
 [~cbsd/etc/defaults/FreeBSD-base_in_pkg-XX.Y.conf](https://github.com/cbsd/cbsd/blob/develop/etc/defaults/FreeBSD-base_in_pkg-13.2.conf) for config per XX.Y version.
