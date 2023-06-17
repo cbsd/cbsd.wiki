@@ -106,6 +106,9 @@ You can use this script outside the container (or use baserw=1 jail):
 
 [[/images/bases3.png|ALT TEXT]]
 
+The list of the installed FreeBSD base packages is displayed in the general list of `pkg list`:
+
+[[/images/bases4.png|ALT TEXT]]
 
 
 Base obtaining
