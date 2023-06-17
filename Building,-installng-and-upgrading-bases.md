@@ -131,7 +131,7 @@ building or updating consists of the following three steps:
     	% cbsd srcup ver=13
     				
     
-    These commands, at existence of source code in SVN, will fill catalogs _$workdir/src/src_$ver_
+    These commands, at existence of source code in GIT, will fill catalogs _$workdir/src/src_$ver_
 *   Compilation of source code via **cbsd buildworld**: The result received from a step 1, can be used for base compilation. World compilation, at existence _$workdir/src/src_$ver_ dir for current node version:
     
     	% cbsd buildworld
