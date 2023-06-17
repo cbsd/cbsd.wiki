@@ -36,7 +36,7 @@ If you created a container and the base files are missing, when you start CBSD a
 
 Thus, you control where and how files will be received, depending on your level of trust and security requirements
 
-
+[[/images/bases1.png|ALT TEXT]]
 ![bases1](/images/bases1.png)
  
 
