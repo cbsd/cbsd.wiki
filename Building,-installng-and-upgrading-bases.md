@@ -76,7 +76,7 @@ For more details, check out [PkgBase](https://wiki.freebsd.org/PkgBase]).
 You can use this method for the main (hoster system) as well, and it's handy if you're building a FreeBSD-based embedded firmware. 
 However, due to its experimental status, this method may not be stable for the host and may be an additional risk factor. 
 But if we are talking about the base for the container, we can not be afraid of potential problems when updating, 
-since all the files are in the chroot directory and even if we have damaged jail's base system, we can always fix it on the file system or reinstall the bad package using the package `pkg` command with `-r <chroot>` options, e.g.:
+since all the files are in the chroot directory and even if we have damaged jail's base system, we can always fix it from the hoster file system and reinstall the bad package using the package `pkg` command with `-r <chroot>` options, e.g.:
 ```
 pkg -r ~cbsd/jails/basejail/base_amd64_amd64_13.2 install -y FreeBSD-runtime
 ```
